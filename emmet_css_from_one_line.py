@@ -7,7 +7,7 @@ class EmmetCssFromOneLineCommand(sublime_plugin.TextCommand):
         view = self.view
         line_region = view.line(view.sel()[0])
         line_str = view.substr(line_region)
-        left_padding = re.findall(r'^(\s+)', line_str)[0]
+        left_padding = re.match(r'\s*', line_str).group(0)
 
         # find commands in line
         props_array = re.findall(r'([a-zA-Z0-9:!;().,?/\-+#]+)', line_str)
